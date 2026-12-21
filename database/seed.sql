@@ -20,3 +20,25 @@ INSERT INTO adherents (nom, prenom, email, telephone) VALUES
 ('Saidi', 'Adam', 'adam.member@gmail.com', '0601234567');
 
 
+NSERT INTO ouvrages
+(titre, auteur, ISBN, annee_publication, nombre_exemplaires) VALUES
+('Clean Code', 'Robert C. Martin', '9780132350884', 2008, 5),
+('Atomic Habits', 'James Clear', '9780735211292', 2018, 8),
+('The Pragmatic Programmer', 'David Thomas', '9780135957059', 2019, 4),
+('Learning SQL', 'Alan Beaulieu', '9781492057611', 2020, 6),
+('Rich Dad Poor Dad', 'Robert Kiyosaki', '9781612680194', 1997, 7),
+('The Alchemist', 'Paulo Coelho', '9780062315007', 1988, 5),
+('Deep Work', 'Cal Newport', '9781455586691', 2016, 4),
+('Think and Grow Rich', 'Napoleon Hill', '9781585424337', 1937, 3),
+('The Psychology of Money', 'Morgan Housel', '9780857197689', 2020, 6),
+('Introduction to Algorithms', 'Thomas H. Cormen', '9780262046305', 2022, 2),
+('1984', 'George Orwell', '9780451524935', 1949, 5),
+('The Lean Startup', 'Eric Ries', '9780307887894', 2011, 4),
+('Start with Why', 'Simon Sinek', '9781591846444', 2009, 3),
+('Zero to One', 'Peter Thiel', '9780804139298', 2014, 4),
+('Clean Architecture', 'Robert C. Martin', '9780134494166', 2017, 3),
+('Eloquent JavaScript', 'Marijn Haverbeke', '9781593279509', 2018, 5),
+('JavaScript: The Good Parts', 'Douglas Crockford', '9780596517748', 2008, 4),
+('PHP and MySQL Web Development', 'Luke Welling', '9780133038637', 2016, 3),
+('The Hobbit', 'J.R.R. Tolkien', '9780547928227', 1937, 6),
+('The Lord of the Rings', 'J.R.R. Tolkien', '9780544003415', 1954, 5);
