@@ -1,0 +1,28 @@
+
+services:
+  php:
+    build: .
+    container_name: bibliotech-php
+    ports:
+      - "8080:80"
+    volumes:
+      - .:/var/www/html
+    depends_on:
+      - db
+
+  db:
+    image: mysql:8.4
+    container_name: bibliotech-db
+    restart: always
+    environment:
+      MYSQL_ROOT_PASSWORD: root123
+      MYSQL_DATABASE: bibliotech_php
+      MYSQL_USER: bibliotech
+      MYSQL_PASSWORD: biblio123
+    ports:
+      - "3308:3306"
+    volumes:
+      - mysql_data:/var/lib/mysql
+
+volumes:
+  mysql_data:
