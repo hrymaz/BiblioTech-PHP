@@ -42,3 +42,16 @@ NSERT INTO ouvrages
 ('PHP and MySQL Web Development', 'Luke Welling', '9780133038637', 2016, 3),
 ('The Hobbit', 'J.R.R. Tolkien', '9780547928227', 1937, 6),
 ('The Lord of the Rings', 'J.R.R. Tolkien', '9780544003415', 1954, 5);
+
+
+INSERT INTO categories (libelle, description_book) VALUES
+('Programming', 'Books about programming and software development'),
+('Database', 'Books about databases and SQL'),
+('Web Development', 'Books about web technologies'),
+('Business', 'Books about business and entrepreneurship'),
+('Personal Development', 'Books about self-improvement'),
+('Psychology', 'Books about human behavior and psychology'),
+('Fiction', 'Fiction and imaginary stories'),
+('Science', 'Scientific and technical books'),
+('Algorithms', 'Books about algorithms and data structures'),
+('Fantasy', 'Fantasy and adventure books');
