@@ -55,3 +55,26 @@ INSERT INTO categories (libelle, description_book) VALUES
 ('Science', 'Scientific and technical books'),
 ('Algorithms', 'Books about algorithms and data structures'),
 ('Fantasy', 'Fantasy and adventure books');
+
+INSERT INTO ouvrage_categories (ouvrage_id, categorie_id) VALUES
+(1, 1),
+(1, 3),
+(2, 5),
+(3, 1),
+(4, 2),
+(5, 4),
+(6, 7),
+(7, 5),
+(8, 4),
+(9, 6),
+(10, 9),
+(11, 7),
+(12, 4),
+(13, 4),
+(14, 4),
+(15, 1),
+(16, 3),
+(17, 1),
+(18, 3),
+(19, 10),
+(20, 10);
