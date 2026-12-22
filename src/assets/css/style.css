@@ -1,0 +1,168 @@
+@import url('https://fonts.googleapis.com/css2?family=Manrope:wght@400;500;700;800&display=swap');
+
+:root {
+    --bg: #e8eef0;
+    --card: #ffffff;
+    --text: #142d33;
+    --muted: #52696f;
+    --border: #bccbcf;
+    --primary: #0b6e69;
+    --primary-dark: #08524e;
+    --error: #a82a20;
+    --error-bg: #fdecea;
+}
+
+*, *::before, *::after {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    padding: 24px;
+    font-family: 'Manrope', system-ui, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+}
+
+/* h1, message d'erreur et formulaire forment une seule carte */
+.login h1,
+.login > p,
+form {
+    width: 100%;
+    max-width: 400px;
+    background: var(--card);
+}
+
+.login h1 {
+    padding: 36px 32px 8px;
+    border-top: 6px solid var(--primary);
+    border-radius: 14px 14px 0 0;
+    font-size: 2rem;
+    font-weight: 800;
+    letter-spacing: -0.02em;
+}
+
+/* Message d'erreur */
+body.login > p {
+    padding: 12px 29px;
+    border-inline: 32px solid var(--card);
+    background: var(--error-bg);
+    box-shadow: inset 3px 0 var(--error);
+    color: var(--error);
+    font-size: 0.9rem;
+    font-weight: 500;
+}
+
+form {
+    display: flex;
+    flex-direction: column;
+    padding: 20px 32px 36px;
+    border-radius: 0 0 14px 14px;
+}
+
+label {
+    margin-bottom: 6px;
+    font-size: 0.9rem;
+    font-weight: 700;
+    color: var(--muted);
+}
+
+input {
+    width: 100%;
+    margin-bottom: 18px;
+    padding: 12px 14px;
+    font: inherit;
+    color: var(--text);
+    background: #fff;
+    border: 1.5px solid var(--border);
+    border-radius: 8px;
+    transition: border-color 0.2s, box-shadow 0.2s;
+}
+
+input:hover {
+    border-color: var(--muted);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 4px rgba(11, 110, 105, 0.18);
+}
+
+button {
+    margin-top: 6px;
+    padding: 14px;
+    font: inherit;
+    font-weight: 700;
+    color: #fff;
+    background: var(--primary);
+    border: none;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: background-color 0.2s;
+}
+
+button:hover {
+    background: var(--primary-dark);
+}
+
+button:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+
+/* Page d'accueil */
+.home > div {
+    width: 100%;
+    max-width: 420px;
+    padding: 40px 32px;
+    background: var(--card);
+    border-top: 6px solid var(--primary);
+    border-radius: 14px;
+    text-align: center;
+}
+
+.home h1 {
+    margin-bottom: 12px;
+    font-size: 1.75rem;
+    overflow-wrap: anywhere;
+}
+
+.home p {
+    margin-bottom: 28px;
+    line-height: 1.6;
+    color: var(--muted);
+}
+
+.home a {
+    display: inline-block;
+    padding: 14px 32px;
+    background: var(--primary);
+    border-radius: 8px;
+    font-weight: 700;
+    color: #fff;
+    text-decoration: none;
+    transition: background-color 0.2s;
+}
+
+.home a:hover {
+    background: var(--primary-dark);
+}
+
+.home a:focus-visible {
+    outline: 3px solid var(--text);
+    outline-offset: 3px;
+}
+
+@media (max-width: 420px) {
+    body { padding: 12px; }
+    .login h1 { padding: 28px 20px 8px; }
+    form { padding: 16px 20px 28px; }
+    body.login > p { border-inline-width: 20px; }
+}
