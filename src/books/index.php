@@ -86,12 +86,6 @@ $books = $stmt->fetchAll(PDO::FETCH_ASSOC);
                     <svg class="icon"><use href="#books"/></svg>
                     Books
                 </a>
-
-                <a href="../members/index.php">
-                    <svg class="icon"><use href="#users"/></svg>
-                    Users
-                </a>
-
                 <a href="../loans/index.php">
                     <svg class="icon"><use href="#loan"/></svg>
                     Loans
