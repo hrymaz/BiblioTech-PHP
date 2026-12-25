@@ -17,35 +17,22 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
     $password = $_POST['password'] ?? '';
 
     if ($email === '' || $password === '') {
-
         $error = "Veuillez remplir tous les champs.";
-
     } else {
-
         $sql = "SELECT id, name, email, password
                 FROM users
                 WHERE email = :email";
-
         $stmt = $db->prepare($sql);
-
-        $stmt->execute([
-            'email' => $email
-        ]);
-
+        $stmt->execute(['email' => $email]);
         $user = $stmt->fetch(PDO::FETCH_ASSOC);
 
         if ($user && password_verify($password, $user['password'])) {
-
             session_regenerate_id(true);
-
             $_SESSION['user_id'] = $user['id'];
             $_SESSION['username'] = $user['name'];
-
             header('Location: index.php');
             exit;
-
         } else {
-
             $error = "Email ou mot de passe incorrect.";
         }
     }
@@ -55,30 +42,48 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <!DOCTYPE html>
 <html lang="fr">
+
 <head>
     <meta charset="UTF-8">
-    <title>Connexion</title>
-    <link rel="stylesheet" href="assets/css/style.css">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Connexion - BiblioTech</title>
+    <link rel="stylesheet" href="assets/css/login.css">
 </head>
-<body class="login" >
 
-    <h1>Connexion</h1>
+<body>
 
-    <?php if ($error !== ''): ?>
-        <p><?= htmlspecialchars($error) ?></p>
-    <?php endif; ?>
+    <main class="card">
 
-    <form method="POST" action="login.php">
+        <div class="brand">
+            <svg viewBox="0 0 24 24">
+                <path d="M12 9C9 7 6 7 3 8v12c3-1 6-1 9 1 3-2 6-2 9-1V8c-3-1-6-1-9 1v12M12 9V5M12 5 8 3M12 5l4-2" />
+                <circle cx="7" cy="3" r="1" />
+                <circle cx="17" cy="3" r="1" />
+            </svg>
+            BiblioTech
+        </div>
 
-        <label>Email</label>
-        <input type="email" name="email" required>
+        <div class="content">
+            <h1>Connexion</h1>
+            <p>Accédez à votre bibliothèque.</p>
 
-        <label>Mot de passe</label>
-        <input type="password" name="password" required>
+            <?php if ($error !== ''): ?>
+                <p class="error"><?= htmlspecialchars($error) ?></p>
+            <?php endif; ?>
 
-        <button type="submit">Se connecter</button>
+            <form method="POST" action="login.php">
+                <label for="email">Email</label>
+                <input type="email" id="email" name="email" required>
 
-    </form>
+                <label for="password">Mot de passe</label>
+                <input type="password" id="password" name="password" required>
+
+                <button type="submit" class="btn">Se connecter</button>
+            </form>
+        </div>
+
+    </main>
 
 </body>
+
 </html>
