@@ -3,7 +3,7 @@ CREATE DATABASE IF NOT EXISTS bibliotech_php;
 
 USE bibliotech_php;
 
-CREATE TABLE IF NOT EXISTS users (
+CREATE TABLE users (
     id INT AUTO_INCREMENT PRIMARY KEY,
     name VARCHAR(100) NOT NULL,
     email VARCHAR(150) NOT NULL UNIQUE,
@@ -11,7 +11,7 @@ CREATE TABLE IF NOT EXISTS users (
     created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP
 );
 
-CREATE TABLE IF NOT EXISTS adherents (
+CREATE TABLE adherents (
     id INT AUTO_INCREMENT PRIMARY KEY,
     nom VARCHAR(100) NOT NULL,
     prenom VARCHAR(100) NOT NULL,
@@ -21,7 +21,7 @@ CREATE TABLE IF NOT EXISTS adherents (
     statut ENUM('actif', 'suspendu') DEFAULT 'actif'
 );
 
-CREATE TABLE IF NOT EXISTS ouvrages (
+CREATE TABLE ouvrages (
     id INT AUTO_INCREMENT PRIMARY KEY,
     titre VARCHAR(100) NOT NULL,
     auteur VARCHAR(100) NOT NULL,
@@ -32,13 +32,13 @@ CREATE TABLE IF NOT EXISTS ouvrages (
         CHECK (nombre_exemplaires >= 0)
 );
 
-CREATE TABLE IF NOT EXISTS categories (
+CREATE TABLE categories (
     id INT AUTO_INCREMENT PRIMARY KEY,
     libelle VARCHAR(100) NOT NULL,
     description_book TEXT
 );
 
-CREATE TABLE IF NOT EXISTS prets (
+CREATE TABLE prets (
     id INT AUTO_INCREMENT PRIMARY KEY,
     date_sortie DATE NOT NULL,
     date_retour DATE NOT NULL,
@@ -46,26 +46,35 @@ CREATE TABLE IF NOT EXISTS prets (
     adherent_id INT NOT NULL,
     ouvrage_id INT NOT NULL,
 
-    FOREIGN KEY (adherent_id)
-        REFERENCES adherents(id),
+    CONSTRAINT fk_prets_adherents
+        FOREIGN KEY (adherent_id)
+        REFERENCES adherents(id)
+        ON DELETE RESTRICT
+        ON UPDATE CASCADE,
 
-    FOREIGN KEY (ouvrage_id)
+    CONSTRAINT fk_prets_ouvrages
+        FOREIGN KEY (ouvrage_id)
         REFERENCES ouvrages(id)
+        ON DELETE CASCADE
+        ON UPDATE CASCADE
 );
 
-CREATE TABLE IF NOT EXISTS ouvrage_categories (
+CREATE TABLE ouvrage_categories (
     id INT AUTO_INCREMENT PRIMARY KEY,
     ouvrage_id INT NOT NULL,
     categorie_id INT NOT NULL,
 
-    FOREIGN KEY (ouvrage_id)
+    CONSTRAINT fk_oc_ouvrages
+        FOREIGN KEY (ouvrage_id)
         REFERENCES ouvrages(id)
-        ON DELETE CASCADE,
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
 
-    FOREIGN KEY (categorie_id)
+    CONSTRAINT fk_oc_categories
+        FOREIGN KEY (categorie_id)
         REFERENCES categories(id)
-        ON DELETE CASCADE,
+        ON DELETE CASCADE
+        ON UPDATE CASCADE,
 
     UNIQUE (ouvrage_id, categorie_id)
 );
-
