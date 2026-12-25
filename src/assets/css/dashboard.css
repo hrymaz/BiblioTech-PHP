@@ -1,0 +1,486 @@
+@import url('https://fonts.googleapis.com/css2?family=Fraunces:wght@600;800&family=Manrope:wght@400;500;700&display=swap');
+
+:root {
+    --paper: #f6f1e7;
+    --card: #fffdf8;
+    --ink: #14302e;
+    --muted: #6b766f;
+    --line: #e8dfcc;
+    --green: #0b6e69;
+    --gold: #e9ae43;
+    --red: #a93226;
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Manrope', system-ui, sans-serif;
+    background: var(--paper);
+    color: var(--ink);
+}
+
+h1,
+h2 {
+    font-family: 'Fraunces', Georgia, serif;
+}
+
+.icon {
+    flex: none;
+    width: 20px;
+    height: 20px;
+    fill: none;
+    stroke: currentColor;
+    stroke-width: 1.7;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+}
+
+.dashboard {
+    display: flex;
+    min-height: 100vh;
+}
+
+.sidebar {
+    position: sticky;
+    top: 0;
+    display: flex;
+    flex-direction: column;
+    flex: 0 0 240px;
+    height: 100vh;
+    padding: 28px 16px;
+    background: #0d2b29;
+    border-right: 6px solid var(--gold);
+}
+
+.logo {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    margin-bottom: 36px;
+    color: #fff;
+    font-size: 1.35rem;
+}
+
+.logo .icon {
+    width: 36px;
+    height: 36px;
+    color: var(--gold);
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.sidebar a {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 14px;
+    border-radius: 10px;
+    color: #bcd3cf;
+    font-weight: 700;
+    text-decoration: none;
+}
+
+.sidebar a:hover {
+    background: rgba(255, 255, 255, 0.08);
+    color: #fff;
+}
+
+.sidebar a.active {
+    background: var(--gold);
+    color: var(--ink);
+}
+
+.sidebar .logout {
+    margin-top: auto;
+    color: #ffb4a9;
+}
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 36px;
+}
+
+.header,
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+.header {
+    margin-bottom: 28px;
+}
+
+.header h1 {
+    font-size: 2.1rem;
+}
+
+.header p,
+.stat-card p {
+    color: var(--muted);
+}
+
+.avatar {
+    display: grid;
+    place-items: center;
+    width: 48px;
+    height: 48px;
+    border-radius: 50%;
+    background: var(--green);
+    color: #fff;
+    font-weight: 700;
+}
+
+.stats {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 18px;
+    margin-bottom: 28px;
+}
+
+/* Cartes en forme de livre */
+.stat-card {
+    padding: 22px;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-left: 10px solid var(--green);
+    border-radius: 4px 14px 14px 4px;
+}
+
+.stat-card:nth-child(2) {
+    border-left-color: var(--gold);
+}
+
+.stat-card:nth-child(3) {
+    border-left-color: var(--red);
+}
+
+.stat-card:nth-child(4) {
+    border-left-color: var(--ink);
+}
+
+.stat-card .icon {
+    width: 34px;
+    height: 34px;
+    margin-bottom: 12px;
+    color: var(--green);
+}
+
+.stat-card h2 {
+    font-size: 2.2rem;
+}
+
+.books-section {
+    padding: 24px;
+    overflow-x: auto;
+    background: var(--card);
+    border: 1px solid var(--line);
+    border-radius: 14px;
+}
+
+.section-header {
+    margin-bottom: 16px;
+}
+
+.section-header a {
+    color: var(--green);
+    font-weight: 700;
+}
+
+table {
+    width: 100%;
+    border-collapse: collapse;
+    text-align: left;
+}
+
+th,
+td {
+    padding: 14px 10px;
+    border-bottom: 1px solid var(--line);
+}
+
+th {
+    color: var(--muted);
+    font-size: 0.75rem;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+}
+
+tbody tr:hover {
+    background: #fbf4e3;
+}
+
+.title {
+    font-family: 'Fraunces', Georgia, serif;
+    font-weight: 600;
+}
+
+.stock {
+    padding: 4px 12px;
+    border-radius: 20px;
+    background: #e2efec;
+    color: var(--green);
+    font-weight: 700;
+}
+
+button,
+input[type="submit"] {
+    font: inherit;
+    font-weight: 700;
+    cursor: pointer;
+}
+
+.Edite,
+.supprimer {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+    color: var(--green);
+}
+
+.supprimer {
+    color: var(--red);
+}
+
+.Edite:hover {
+    background: var(--green);
+    color: #fff;
+}
+
+.supprimer:hover {
+    background: var(--red);
+    color: #fff;
+}
+
+#formSupprimer:not([hidden]) {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    z-index: 100;
+    display: flex;
+    flex-direction: column;
+    gap: 12px;
+    width: 90%;
+    max-width: 340px;
+    padding: 28px;
+    text-align: center;
+    background: var(--card);
+    border-top: 8px solid var(--red);
+    border-radius: 14px;
+    box-shadow: 0 0 0 100vmax rgba(13, 43, 41, 0.65);
+}
+
+#formSupprimer input[type="submit"],
+#formSupprimer button {
+    padding: 12px;
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    background: transparent;
+}
+
+#formSupprimer input[type="submit"] {
+    background: var(--red);
+    color: #fff;
+}
+
+@media (max-width: 720px) {
+    .dashboard {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        position: static;
+        flex: none;
+        height: auto;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+    }
+
+    .main-content {
+        padding: 18px;
+    }
+}
+
+
+/* Search */
+.section-header {
+    flex-wrap: wrap;
+}
+
+.section-header form {
+    display: flex;
+    flex: 1;
+    gap: 8px;
+    max-width: 420px;
+}
+
+.section-header input[type="search"] {
+    flex: 1;
+    min-width: 0;
+    padding: 11px 16px;
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    background: #fff;
+    font: inherit;
+}
+
+.section-header input[type="search"]:focus {
+    outline: 3px solid var(--gold);
+    outline-offset: 1px;
+}
+
+.section-header button {
+    padding: 11px 20px;
+    border: none;
+    border-radius: 10px;
+    background: var(--green);
+    color: #fff;
+}
+
+/* Tablette */
+@media (max-width: 960px) {
+    .sidebar {
+        flex-basis: 200px;
+    }
+
+    .main-content {
+        padding: 24px;
+    }
+
+    .stats {
+        grid-template-columns: repeat(2, 1fr);
+    }
+}
+
+/* Téléphone */
+@media (max-width: 720px) {
+    .sidebar {
+        flex-basis: auto;
+        padding: 16px;
+        border-right: none;
+        border-bottom: 5px solid var(--gold);
+    }
+
+    .logo {
+        margin-bottom: 14px;
+    }
+
+    .sidebar a {
+        padding: 9px 12px;
+        font-size: 0.85rem;
+    }
+
+    .sidebar .logout {
+        margin-top: 8px;
+    }
+
+    .header h1 {
+        font-size: 1.6rem;
+        overflow-wrap: anywhere;
+    }
+
+    .stats {
+        gap: 12px;
+    }
+
+    .stat-card {
+        padding: 16px;
+    }
+
+    .stat-card h2 {
+        font-size: 1.7rem;
+    }
+
+    .books-section {
+        padding: 16px;
+    }
+
+    .section-header form {
+        order: 3;
+        flex-basis: 100%;
+        max-width: none;
+    }
+
+    /* Le tableau devient des cartes */
+    table,
+    tbody,
+    tr,
+    td {
+        display: block;
+    }
+
+    thead {
+        display: none;
+    }
+
+    tr {
+        margin-bottom: 14px;
+        padding: 8px 14px;
+        border: 1px solid var(--line);
+        border-radius: 12px;
+    }
+
+    td {
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+        gap: 12px;
+        padding: 8px 0;
+        text-align: right;
+        overflow-wrap: anywhere;
+    }
+
+    td:nth-child(-n+5)::before {
+        color: var(--muted);
+        font: 700 0.75rem 'Manrope', sans-serif;
+        text-transform: uppercase;
+    }
+
+    td:nth-child(1)::before {
+        content: "ID";
+    }
+
+    td:nth-child(2)::before {
+        content: "Title";
+    }
+
+    td:nth-child(3)::before {
+        content: "Author";
+    }
+
+    td:nth-child(4)::before {
+        content: "ISBN";
+    }
+
+    td:nth-child(5)::before {
+        content: "Stock";
+    }
+
+    td:nth-last-child(-n+2) {
+        border-bottom: none;
+    }
+
+    .Edite,
+    .supprimer {
+        width: 100%;
+        justify-content: center;
+    }
+}
