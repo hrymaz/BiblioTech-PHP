@@ -20,7 +20,7 @@ INSERT INTO adherents (nom, prenom, email, telephone) VALUES
 ('Saidi', 'Adam', 'adam.member@gmail.com', '0601234567');
 
 
-NSERT INTO ouvrages
+INSERT INTO ouvrages 
 (titre, auteur, ISBN, annee_publication, nombre_exemplaires) VALUES
 ('Clean Code', 'Robert C. Martin', '9780132350884', 2008, 5),
 ('Atomic Habits', 'James Clear', '9780735211292', 2018, 8),
@@ -97,3 +97,4 @@ INSERT INTO prets
 ('2026-12-13', '2026-12-27', '2026-12-26', 3, 13),
 ('2026-12-14', '2026-12-28', NULL, 4, 14),
 ('2026-12-15', '2026-12-29', NULL, 5, 15);
+
